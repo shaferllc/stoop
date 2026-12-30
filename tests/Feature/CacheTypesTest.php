@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class CacheTypesTest extends TestCase
@@ -25,7 +25,7 @@ class CacheTypesTest extends TestCase
     public function test_models_are_still_refused(): void
     {
         config(['cache.default' => 'file']);
-        Cache::put('cache-types-model', new \App\Models\User(['name' => 'x']), 60);
+        Cache::put('cache-types-model', new User(['name' => 'x']), 60);
 
         $this->assertInstanceOf(\__PHP_Incomplete_Class::class, Cache::get('cache-types-model'));
         Cache::forget('cache-types-model');
